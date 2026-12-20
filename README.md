@@ -29,28 +29,33 @@ A web application that helps hourly employees request shift coverage and pick up
 ### Installation
 
 1. Clone the repository:
+
 ```bash
 git clone https://github.com/Buchatech/ShiftSwap.git
 cd ShiftSwap
 ```
 
 2. Install dependencies:
+
 ```bash
 npm install
 ```
 
 3. Set up environment:
+
 ```bash
 cp .env.example .env
 # Edit .env with your configuration
 ```
 
 4. Run database migrations:
+
 ```bash
 npm run migrate
 ```
 
 5. Start the development server:
+
 ```bash
 npm run dev
 ```
@@ -62,6 +67,7 @@ npm run dev
 To run with demo data (uses SQLite):
 
 1. Set in `.env`:
+
 ```
 DEMO_MODE=true
 DB_MODE=sqlite
@@ -79,6 +85,7 @@ DB_MODE=sqlite
 
 1. Create a PostgreSQL database
 2. Configure `.env`:
+
 ```
 DB_MODE=postgres
 DEMO_MODE=false
@@ -93,6 +100,7 @@ POSTGRES_PASSWORD=your-password
 
 1. Create a MySQL database
 2. Configure `.env`:
+
 ```
 DB_MODE=mysql
 DEMO_MODE=false
@@ -123,38 +131,45 @@ shiftswap/
 ## API Documentation
 
 ### Authentication
+
 - `POST /api/auth/login` - Login with employee ID
 - `POST /api/auth/logout` - Logout
 - `GET /api/auth/session` - Get current session
 
 ### Shifts
+
 - `GET /api/shifts` - List all shifts
 - `GET /api/shifts/:id` - Get shift details
 - `POST /api/shifts` - Post a new shift
 - `DELETE /api/shifts/:id` - Cancel shift
 
 ### Claims
+
 - `POST /api/claims` - Claim a shift
 - `DELETE /api/claims/:id` - Cancel claim
 - `GET /api/claims/:id` - Get claim details
 
 ### Approvals (Managers only)
+
 - `GET /api/approvals/pending` - Get pending approvals
 - `POST /api/approvals/:claimId/approve` - Approve claim
 - `POST /api/approvals/:claimId/reject` - Reject claim
 
 ### Reports
+
 - `GET /api/reports/audit` - Get audit trail
 - `GET /api/reports/export` - Export to CSV
 
 ## Testing
 
 Run tests:
+
 ```bash
 npm test
 ```
 
 Watch mode for development:
+
 ```bash
 npm run test:watch
 ```
@@ -162,12 +177,14 @@ npm run test:watch
 ## User Roles
 
 ### Employee
+
 - Post shifts for coverage
 - Claim available shifts
 - Cancel claims before approval
 - View personal shift history
 
 ### Manager
+
 - All employee capabilities
 - Approve or reject shift claims
 - View team-wide shift activity
@@ -175,6 +192,7 @@ npm run test:watch
 - Receive escalation alerts
 
 ### Admin
+
 - All manager capabilities
 - User management
 - System configuration
@@ -206,12 +224,14 @@ For issues or questions, please open an issue on GitHub.
 ## Roadmap
 
 ### V1 (Current)
+
 - ✅ Core shift posting and claiming
 - ✅ Manager approval workflow
 - ✅ Basic notifications (SMS)
 - ✅ Audit trail and CSV export
 
 ### V2 (Future)
+
 - [ ] Push notifications
 - [ ] Slack integration
 - [ ] SSO authentication
